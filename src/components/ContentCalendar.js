@@ -1043,7 +1043,7 @@ export default function ContentCalendar({ onOpenVideoPublisher }) {
 
                       {dayPosts.length > 0 ? (
                         <div style={s.dayPostList}>
-                          {dayPosts.slice(0, 3).map((p, i) => {
+                          {dayPosts.slice(0, 2).map((p, i) => {
                             const pInfo = PLATFORM_MAP[p.platform?.toLowerCase()];
                             const preview = getPostPreview(p);
                             const t = fmtTime(postCalendarTimestamp(p));
@@ -1086,7 +1086,7 @@ export default function ContentCalendar({ onOpenVideoPublisher }) {
                               </button>
                             );
                           })}
-                          {dayPosts.length > 3 && (
+                          {dayPosts.length > 2 && (
                             <button
                               type="button"
                               style={s.dayMoreBtn}
@@ -1095,7 +1095,7 @@ export default function ContentCalendar({ onOpenVideoPublisher }) {
                                 setSelectedDay(day);
                               }}
                             >
-                              View {dayPosts.length - 3} More
+                              +{dayPosts.length - 2} More
                             </button>
                           )}
                         </div>
@@ -1558,9 +1558,9 @@ const s = {
   monthLabel: { fontSize: 17, fontWeight: 800, color: '#0f172a' },
   navBtn: { background: '#f1f5f9', border: 'none', borderRadius: 8, width: 32, height: 32, fontSize: 18, cursor: 'pointer', color: '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center' },
 
-  calGrid: { display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 2 },
+  calGrid: { display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4 },
   calDayHeader: { textAlign: 'center', fontSize: 11, fontWeight: 700, color: '#94a3b8', padding: '6px 0', textTransform: 'uppercase', letterSpacing: '0.05em' },
-  calCell: { minHeight: 72, padding: '6px', borderRadius: 8, border: '1px solid #e2e8f0', transition: 'all 0.15s', position: 'relative', background: '#fff' },
+  calCell: { minHeight: 72, maxHeight: 130, padding: '6px', borderRadius: 8, border: '1px solid #e2e8f0', transition: 'all 0.15s', position: 'relative', background: '#fff', overflow: 'hidden' },
   calCellToday: { border: '1.5px solid #6366f133', background: '#f5f3ff' },
   /** Pale yellow border when the day has at least one scheduled (not yet published) post */
   calCellHasScheduled: { border: '1.5px solid #fde68a' },

@@ -16,6 +16,7 @@ function ImageGenerator() {
   const [imageUrl, setImageUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [style, setStyle] = useState("creative"); // "creative" (DALL-E 3) or "photorealistic" (Stability AI)
 
   const generateImage = async () => {
     if (!prompt.trim()) return;
@@ -23,7 +24,7 @@ function ImageGenerator() {
     setError("");
     setImageUrl("");
     try {
-      const url = `${apiBase || "https://api.wintaibot.com"}/api/ai/generate-image?prompt=${encodeURIComponent(prompt)}`;
+      const url = `${apiBase || "https://api.wintaibot.com"}/api/ai/generate-image?prompt=${encodeURIComponent(prompt)}&style=${style}`;
       const headers = {};
       if (token) headers.Authorization = `Bearer ${token}`;
       const response = await fetch(url, { headers });
@@ -69,8 +70,31 @@ function ImageGenerator() {
             <span style={s.panelIcon}>🎨</span>
             <div>
               <h2 style={s.panelTitle}>Image Generator</h2>
-              <p style={s.panelSub}>DALL·E 3 powered</p>
+              <p style={s.panelSub}>{style === "creative" ? "DALL·E 3" : "Stable Diffusion 3"}</p>
             </div>
+          </div>
+
+          <div style={s.field}>
+            <label style={s.label}>Style</label>
+            <div style={s.styleToggle}>
+              <button
+                onClick={() => setStyle("creative")}
+                style={style === "creative" ? s.styleActive : s.styleBtn}
+              >
+                🎨 Creative
+              </button>
+              <button
+                onClick={() => setStyle("photorealistic")}
+                style={style === "photorealistic" ? s.styleActivePhoto : s.styleBtn}
+              >
+                📷 Photorealistic
+              </button>
+            </div>
+            <p style={s.styleHint}>
+              {style === "creative"
+                ? "Best for art, illustrations, and creative concepts"
+                : "Best for realistic faces, portraits, and photos"}
+            </p>
           </div>
 
           <div style={s.field}>
@@ -175,6 +199,26 @@ const s = {
   panelTitle: { margin: 0, fontSize: "18px", fontWeight: "800", color: "#0f172a" },
   panelSub: { margin: "2px 0 0", fontSize: "12px", color: "#94a3b8" },
 
+  styleToggle: { display: "flex", gap: "8px", marginBottom: "6px" },
+  styleBtn: {
+    flex: 1, padding: "10px 12px", borderRadius: "10px",
+    border: "1.5px solid #e2e8f0", background: "#f8fafc",
+    color: "#64748b", fontSize: "13px", fontWeight: "600",
+    cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s",
+  },
+  styleActive: {
+    flex: 1, padding: "10px 12px", borderRadius: "10px",
+    border: "1.5px solid #2563eb", background: "#eff6ff",
+    color: "#2563eb", fontSize: "13px", fontWeight: "700",
+    cursor: "pointer", fontFamily: "inherit",
+  },
+  styleActivePhoto: {
+    flex: 1, padding: "10px 12px", borderRadius: "10px",
+    border: "1.5px solid #7c3aed", background: "#f5f3ff",
+    color: "#7c3aed", fontSize: "13px", fontWeight: "700",
+    cursor: "pointer", fontFamily: "inherit",
+  },
+  styleHint: { fontSize: "11px", color: "#94a3b8", margin: "0" },
   field: { marginBottom: "18px" },
   label: { display: "block", fontSize: "11px", fontWeight: "700", color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.8px", marginBottom: "8px" },
   textarea: {

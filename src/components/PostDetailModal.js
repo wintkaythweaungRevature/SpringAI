@@ -61,7 +61,13 @@ function buildPatchUrl(apiBase, target) {
 
 function isPublishedPost(post) {
   const s = String(post?.status || '').toUpperCase();
-  return s === 'SUCCESS' || s === 'PUBLISHED' || s === 'COMPLETED';
+  if (s === 'SUCCESS' || s === 'PUBLISHED' || s === 'COMPLETED') return true;
+  const pub = post?.publishedAt || post?.published_at;
+  if (pub && String(pub).trim()) {
+    const t = new Date(pub).getTime();
+    if (Number.isFinite(t)) return true;
+  }
+  return false;
 }
 
 function toDatetimeLocalValue(iso) {
@@ -723,23 +729,25 @@ export default function PostDetailModal({ post, onClose, platform, onSaved }) {
             >
               Cancel
             </button>
-            <button
-              type="button"
-              onClick={handleDelete}
-              disabled={deleting || saving}
-              style={{
-                padding: '10px 18px',
-                borderRadius: 10,
-                border: '1px solid #fecaca',
-                background: deleting ? '#fee2e2' : '#fef2f2',
-                fontWeight: 700,
-                fontSize: 14,
-                cursor: deleting ? 'wait' : 'pointer',
-                color: '#b91c1c',
-              }}
-            >
-              {deleting ? 'Deleting…' : 'Delete'}
-            </button>
+            {!readOnly && (
+              <button
+                type="button"
+                onClick={handleDelete}
+                disabled={deleting || saving}
+                style={{
+                  padding: '10px 18px',
+                  borderRadius: 10,
+                  border: '1px solid #fecaca',
+                  background: deleting ? '#fee2e2' : '#fef2f2',
+                  fontWeight: 700,
+                  fontSize: 14,
+                  cursor: deleting ? 'wait' : 'pointer',
+                  color: '#b91c1c',
+                }}
+              >
+                {deleting ? 'Deleting…' : 'Delete'}
+              </button>
+            )}
             <button
               type="button"
               onClick={handleSave}
